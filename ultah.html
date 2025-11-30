@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday, My Love</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            margin: 0;
+            padding: 40px 0;
+            background: linear-gradient(135deg, #ffb6d9, #ffd8ec);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .container {
+            text-align: center;
+            animation: fadeIn 1.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: #ff2f83;
+            font-size: 3rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        p {
+            color: #5c374c;
+            font-size: 1.2rem;
+            max-width: 500px;
+            margin: 20px auto;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            background: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 0, 100, 0.3);
+        }
+
+        .btn:hover {
+            background: #ff3f88;
+        }
+
+        .floating-hearts span {
+            position: absolute;
+            color: #ff4f9a;
+            font-size: 20px;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            from { transform: translateY(50px) scale(1); opacity: 0.7; }
+            to { transform: translateY(-800px) scale(1.8); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="floating-hearts" id="hearts"></div>
+
+    <div class="container">
+        <h1>Happy Birthday, Sayangku 💗</h1>
+
+        <p>Hari ini adalah  hari yang sangat spesial untuk kamu, karena di tanggal ini telah hadir seseorang yang paling berarti di hidup aku...
+            Aku ingin kamu tau kalau sejak kamu hadir, hidup aku berubah jadi jauh lebih indah. Kamu membuat hari-hari biasa aku terasa istimewa, dan momen kecil di hidup terasa lebih berwarna.. Senyum kamu selau bisa bikin tenang hariku yang berat...
+            Di hari ulang tahunmu ini, aku ingin doakan yang terbaik untuk kamu.. Semoga hal yang kamu impikan bisa kamu capai satu per satu. Aku berdoa semoga hatimu selalu dijaga dalam ketenangan, pikiranmu dipenuhi keberanian, dan hidupmu selalu di kelilingi orang baik.. Semoga apa pun yang kamu cita-citakan segara di wujudkan..
+            Aku juga ingin bilang terima kasih, karena tetap memilih aku, memahami aku, dan bertahan sama aku. Aku ngga sempurna, tapi kamu selalu bikin aku ingin jadi versi terbaik dari diriku sendiri. Dan di hari ini… aku ingin kamu merasa dicintai sepenuhnya. Kamu layak merasakan perhatian, kebahagiaan, dan kehangatan lebih dari siapa pun.
+            Selamat ulang tahun, cintaku.
+            Terima kasih sudah ada. Terima kasih sudah jadi kamu.
+            Aku sayang sama kamu, hari ini, besok, dan seterusnya.
+        </p>
+
+        <button class="btn" onclick="nextPage()">Pencet aku 📸</button>
+    </div>
+
+    <script>
+        function nextPage() {
+            window.location.href = "pp.html";
+        }
+
+        const hearts = document.getElementById('hearts');
+
+        function createHeart() {
+            const heart = document.createElement('span');
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            hearts.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+
+        setInterval(createHeart, 300);
+    </script>
+
+</body>
+</html>
